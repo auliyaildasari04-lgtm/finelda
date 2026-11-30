@@ -5,7 +5,7 @@
 <title>Finelda — Kelola Keuangan, Raih Tenang</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2218%22 fill=%22%23fff1f3%22/%3E%3Cpath d=%22M32 39V17M32 30C18 29 17 16 23 13c6-3 9 5 9 11 0-6 4-14 10-11 6 4 3 16-10 17Z%22 fill=%22%23f5a3b5%22 stroke=%22%23bd7185%22 stroke-width=%222%22/%3E%3Cpath d=%22M31 39c-9-9-17-3-12 2 4 4 9 2 13-1 4 3 10 5 13 0 3-5-6-10-14-1Z%22 fill=%22%23a8b58c%22/%3E%3C/svg%3E">
 <script src="https://cdn.tailwindcss.com"></script>
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
 <style>
 :root{--rose:#d9859b;--rose-deep:#a95870;--rose-soft:#fbe6eb;--rose-line:#f4ccd6;--ivory:#fffaf7;--sage:#aab58f;--sage-soft:#eef1e7;--ink:#563944;--muted:#967d84}
 body{background:linear-gradient(135deg,#fffaf8 0%,#fff1f3 55%,#fbf4ee 100%);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif}
@@ -209,7 +209,83 @@ function renderBalance(b,tx){let mv=accountMovements(),recv=mv['Piutang']||0,ass
 document.getElementById('balanceCards').innerHTML=[['Total Aktiva',asset],['Total Liabilitas',liabs],['Ekuitas Penyeimbang',equity]].map(([n,v])=>`<div class="panel p-4"><div class="text-sm muted">${n}</div><div class="text-xl font-bold">${money(v)}</div></div>`).join('');
 document.getElementById('balanceRows').innerHTML=`<div class="grid md:grid-cols-2 gap-5"><div><b>ASET</b>${POCKETS.map(p=>`<div class="flex justify-between py-1 text-sm"><span>${esc(pocketLabel(p))}</span><span>${money(b[p])}</span></div>`).join('')}<div class="flex justify-between py-1 text-sm"><span>Piutang</span><span>${money(recv)}</span></div><hr class="my-2"><div class="flex justify-between font-bold"><span>Total Aktiva</span><span>${money(asset)}</span></div></div><div><b>LIABILITAS & EKUITAS</b>${['Utang Jangka Pendek','Utang Jangka Panjang','Titipan Mas Husni','Titipan Tab. Karimunjawa'].map(n=>`<div class="flex justify-between py-1 text-sm"><span>${n}</span><span>${money(mv[n]||0)}</span></div>`).join('')}<div class="flex justify-between py-1 text-sm"><span>Ekuitas penyeimbang</span><span>${money(equity)}</span></div><hr class="my-2"><div class="flex justify-between font-bold"><span>Total Liabilitas + Ekuitas</span><span>${money(liabs+equity)}</span></div><p class="text-xs muted mt-2">Selisih: ${money(asset-liabs-equity)} (otomatis nol karena ekuitas dihitung sebagai angka penyeimbang)</p></div></div>`;
 let lines=ACCOUNTS.map(a=>{let v=0;if(a[2]==='asset'){v=(b[a[1]]||0)+(a[1]==='Piutang'?recv:0)}else if(a[2]==='liability')v=mv[a[1]]||0;else if(a[2]==='income')v=tx.filter(t=>t.category===a[1]&&!t.transfer).reduce((s,t)=>s+(+t.income||0),0);else if(a[2]==='expense')v=tx.filter(t=>t.category===a[1]&&!t.transfer).reduce((s,t)=>s+(+t.expense||0),0);return {a,v}}).filter(x=>x.v!==0);document.getElementById('trialRows').innerHTML=lines.map(({a,v})=>{let credit=['liability','income'].includes(a[2]);return `<tr><td>${a[0]}</td><td>${a[1]}</td><td>${!credit?money(Math.abs(v)):'—'}</td><td>${credit?money(Math.abs(v)):'—'}</td></tr>`}).join('')||'<tr><td colspan="4">Belum ada saldo akun.</td></tr>'}
-function exportExcel(){if(!window.XLSX){alert('Library Excel belum termuat. Periksa koneksi internet.');return}let wb=XLSX.utils.book_new(),tx=state.transactions.map(t=>({Tanggal:t.date,Kantong:t.pocket,Kategori:t.category,Uraian:t.detail,Pemasukan:t.income||0,Pengeluaran:t.expense||0,Jenis:t.kind,Transfer:!!t.transfer}));XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(tx),'TRANSAKSI');XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(POCKETS.map(p=>({Kantong:pocketLabel(p),'Saldo awal':state.opening[p]||0,'Saldo saat ini':balances()[p]}))),'SALDO KANTONG');XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(ACCOUNTS.map(a=>({Kode:a[0],Akun:a[1],Jenis:a[2]}))),'COA');XLSX.writeFile(wb,'Finelda-backup.xlsx')}
+function exportExcel(){
+ if(!window.XLSX){alert('Library Excel belum termuat. Periksa koneksi internet.');return}
+ try{
+  const wb=XLSX.utils.book_new(), allTx=sortTx(state.transactions), periodTx=sortTx(selected()), month=document.getElementById('month')?.value||'';
+  const periodLabel=month?new Date(month+'-01T00:00:00').toLocaleDateString('id-ID',{month:'long',year:'numeric'}):'Seluruh Periode';
+  const lastDate=allTx.length?allTx[allTx.length-1].date:today();
+  const opening=(p)=>Number(state.opening[p])||0;
+  const amountOf=(t)=>Number(t.income||0)-Number(t.expense||0);
+  const label=(p)=>pocketLabel(p);
+  const moneyFmt='#,##0;[Red](#,##0);-';
+  const titleStyle={font:{bold:true,color:{rgb:'8A4560'},sz:16},alignment:{horizontal:'left'}};
+  const subStyle={font:{italic:true,color:{rgb:'806875'},sz:10}};
+  const headStyle={font:{bold:true,color:{rgb:'FFFFFF'}},fill:{fgColor:{rgb:'C97898'}},alignment:{horizontal:'center',vertical:'center',wrapText:true},border:{bottom:{style:'thin',color:{rgb:'A85D7A'}}}};
+  const sectionStyle={font:{bold:true,color:{rgb:'8A4560'}},fill:{fgColor:{rgb:'FCE8EF'}}};
+  const totalStyle={font:{bold:true,color:{rgb:'71364F'}},fill:{fgColor:{rgb:'F8E2EA'}},border:{top:{style:'thin',color:{rgb:'C97898'}}}};
+  function makeSheet(name,rows,widths,opts={}){
+   const ws=XLSX.utils.aoa_to_sheet(rows);ws['!cols']=widths.map(w=>({wch:w}));
+   if(opts.merges)ws['!merges']=opts.merges;
+   if(opts.freeze)ws['!freeze']=opts.freeze;
+   if(opts.filter&&ws['!ref'])ws['!autofilter']={ref:opts.filter};
+   const range=XLSX.utils.decode_range(ws['!ref']||'A1');
+   for(let R=range.s.r;R<=range.e.r;R++)for(let C=range.s.c;C<=range.e.c;C++){
+    const cell=ws[XLSX.utils.encode_cell({r:R,c:C})];if(!cell)continue;
+    if(typeof cell.v==='number'&&C>0)cell.z=moneyFmt;
+   }
+   (opts.titleRows||[]).forEach(r=>{for(let c=0;c<=range.e.c;c++){const x=ws[XLSX.utils.encode_cell({r:r-1,c})];if(x)x.s=titleStyle}});
+   (opts.subRows||[]).forEach(r=>{for(let c=0;c<=range.e.c;c++){const x=ws[XLSX.utils.encode_cell({r:r-1,c})];if(x)x.s=subStyle}});
+   (opts.headerRows||[]).forEach(r=>{for(let c=0;c<=range.e.c;c++){const x=ws[XLSX.utils.encode_cell({r:r-1,c})];if(x)x.s=headStyle}});
+   (opts.sectionRows||[]).forEach(r=>{for(let c=0;c<=range.e.c;c++){const x=ws[XLSX.utils.encode_cell({r:r-1,c})];if(x)x.s=sectionStyle}});
+   (opts.totalRows||[]).forEach(r=>{for(let c=0;c<=range.e.c;c++){const x=ws[XLSX.utils.encode_cell({r:r-1,c})];if(x)x.s=totalStyle}});
+   XLSX.utils.book_append_sheet(wb,ws,name);return ws;
+  }
+  function txRow(no,t,pocketName){return [no,t.date?new Date(t.date+'T00:00:00'):null,t.category|| (t.transfer?'Transfer':''),t.detail||'',pocketName||label(t.pocket),Number(t.income)||0,Number(t.expense)||0,0]}
+  // LAPORAN TRANSAKSI KAS: saldo awal periode + mutasi kas tunai.
+  let cashBefore=opening('Kas Tunai');if(month)allTx.filter(t=>t.pocket==='Kas Tunai'&&t.date<month+'-01').forEach(t=>cashBefore+=amountOf(t));
+  let cashBal=cashBefore,cashRows=[['LAPORAN TRANSAKSI KAS'],['Finelda Personal Finance'],['Periode: '+periodLabel],['(Disajikan dalam Rupiah)'],[],['No','TANGGAL','KETERANGAN','URAIAN DETAIL','DARI/KEPADA','PEMASUKAN','PENGELUARAN','SALDO'],[1,null,'SALDO AWAL','Saldo awal '+(month?'sebelum periode':'pencatatan'),'Kas Tunai',cashBefore,0,cashBefore]];
+  let cashTx=periodTx.filter(t=>t.pocket==='Kas Tunai');cashTx.forEach((t,i)=>{cashBal+=amountOf(t);let r=txRow(i+2,t,'Kas Tunai');r[7]=cashBal;cashRows.push(r)});
+  cashRows[4]=['','','','','TOTAL',cashTx.reduce((a,t)=>a+(Number(t.income)||0),0),cashTx.reduce((a,t)=>a+(Number(t.expense)||0),0),''];
+  makeSheet('PETTY CASH',cashRows,[7,14,23,38,22,17,17,18],{titleRows:[1],subRows:[2,3,4],headerRows:[6],totalRows:[5],freeze:{xSplit:2,ySplit:6},filter:`A6:H${cashRows.length}`});
+  // LAPORAN TRANSAKSI BANK: saldo berjalan dipisahkan per dompet/rekening.
+  let bankRows=[['LAPORAN TRANSAKSI BANK'],['Finelda Personal Finance'],['Periode: '+periodLabel],['(Disajikan dalam Rupiah)'],[],['No','TANGGAL','KETERANGAN','URAIAN DETAIL','DARI/KEPADA','PEMASUKAN','PENGELUARAN','SALDO']];
+  let bankNo=1;POCKETS.filter(p=>p!=='Kas Tunai').forEach(p=>{
+   let bal=opening(p);if(month)allTx.filter(t=>t.pocket===p&&t.date<month+'-01').forEach(t=>bal+=amountOf(t));
+   bankRows.push([bankNo++,null,'SALDO AWAL','Saldo awal '+(month?'sebelum periode':'pencatatan'),label(p),bal,0,bal]);
+   periodTx.filter(t=>t.pocket===p).forEach(t=>{bal+=amountOf(t);let r=txRow(bankNo++,t,label(p));r[7]=bal;bankRows.push(r)});
+  });
+  const bankIn=periodTx.filter(t=>t.pocket!=='Kas Tunai').reduce((a,t)=>a+(Number(t.income)||0),0),bankOut=periodTx.filter(t=>t.pocket!=='Kas Tunai').reduce((a,t)=>a+(Number(t.expense)||0),0);
+  bankRows[4]=['','','','','TOTAL',bankIn,bankOut,''];
+  makeSheet('BANK',bankRows,[7,14,23,38,22,17,17,18],{titleRows:[1],subRows:[2,3,4],headerRows:[6],totalRows:[5],freeze:{xSplit:2,ySplit:6},filter:`A6:H${bankRows.length}`});
+  // PENDAPATAN DAN PENGELUARAN / LABA RUGI.
+  const incomes=ACCOUNTS.filter(a=>a[2]==='income'),expenses=ACCOUNTS.filter(a=>a[2]==='expense');
+  const sumCat=(arr,cat,field)=>arr.filter(t=>!t.transfer&&t.category===cat).reduce((s,t)=>s+(Number(t[field])||0),0);
+  const lr=[['LAPORAN PENDAPATAN DAN PENGELUARAN'],['Finelda Personal Finance'],['Periode: '+periodLabel],['(Disajikan dalam Rupiah)'],[],['TANPA PEMBATASAN DARI PEMBERI SUMBER DAYA'],['Pendapatan'],...incomes.map(a=>['',a[1],sumCat(periodTx,a[1],'income')]),['','TOTAL PENDAPATAN',incomes.reduce((s,a)=>s+sumCat(periodTx,a[1],'income'),0)],[],['Pengeluaran'],...expenses.map(a=>['',a[1],sumCat(periodTx,a[1],'expense')]),['','TOTAL PENGELUARAN',expenses.reduce((s,a)=>s+sumCat(periodTx,a[1],'expense'),0)],['','SURPLUS / (DEFISIT)',incomes.reduce((s,a)=>s+sumCat(periodTx,a[1],'income'),0)-expenses.reduce((s,a)=>s+sumCat(periodTx,a[1],'expense'),0)]];
+  const lrSection=[];lr.forEach((r,i)=>{if(r[0]==='Pendapatan'||r[0]==='Pengeluaran'||r[0]==='TANPA PEMBATASAN DARI PEMBERI SUMBER DAYA')lrSection.push(i+1)});
+  makeSheet('PENDAPATAN DAN PENGELUARAN',lr,[5,36,22],{titleRows:[1],subRows:[2,3,4],sectionRows:lrSection,totalRows:[8+incomes.length,11+incomes.length+expenses.length,12+incomes.length+expenses.length],freeze:{xSplit:1,ySplit:6}});
+  // POSISI KEUANGAN menggunakan saldo seluruh data sebagaimana tampilan aplikasi.
+  const b=balances(),mv=accountMovements(),recv=Number(mv['Piutang'])||0,assetTotal=POCKETS.reduce((s,p)=>s+(Number(b[p])||0),0)+recv;
+  const liabNames=['Utang Jangka Pendek','Utang Jangka Panjang','Titipan Mas Husni','Titipan Tab. Karimunjawa'];
+  const liabTotal=liabNames.reduce((s,n)=>s+(Number(mv[n])||0),0),equity=assetTotal-liabTotal;
+  const pos=[['POSISI KEUANGAN'],['Finelda Personal Finance'],['Per tanggal: '+lastDate],['(Disajikan dalam Rupiah)'],[],['AKTIVA'],['ASET','SALDO'],...POCKETS.map(p=>[label(p),Number(b[p])||0]),['Piutang',recv],['TOTAL AKTIVA',assetTotal],[],['PASSIVA'],['LIABILITAS','SALDO'],...liabNames.map(n=>[n,Number(mv[n])||0]),['TOTAL LIABILITAS',liabTotal],['EKUITAS PENYEIMBANG',equity],['TOTAL LIABILITAS DAN EKUITAS',liabTotal+equity],['SELISIH',assetTotal-liabTotal-equity]];
+  const posSection=[];pos.forEach((r,i)=>{if(['AKTIVA','PASSIVA','ASET','LIABILITAS'].includes(r[0]))posSection.push(i+1)});
+  makeSheet('POSISI KEUANGAN',pos,[40,24],{titleRows:[1],subRows:[2,3,4],sectionRows:posSection,totalRows:[9+POCKETS.length,17+POCKETS.length,18+POCKETS.length,19+POCKETS.length,20+POCKETS.length],freeze:{xSplit:1,ySplit:6}});
+  // NERACA SALDO: seluruh transaksi; Aset Neto menjadi saldo penyeimbang setelah surplus/defisit berjalan.
+  const tb=[];let debit=0,credit=0;
+  ACCOUNTS.forEach(a=>{
+   let v=0;if(a[2]==='asset')v=(Number(b[a[1]])||0);else if(a[2]==='receivable')v=recv;else if(a[2]==='liability')v=Number(mv[a[1]])||0;else if(a[2]==='income')v=sumCat(allTx,a[1],'income');else if(a[2]==='expense')v=sumCat(allTx,a[1],'expense');
+   if(!v)return;const isCredit=['liability','income'].includes(a[2]);tb.push([a[0],a[1],isCredit?0:v,isCredit?v:0]);debit+=isCredit?0:v;credit+=isCredit?v:0;
+  });
+  const netAssets=debit-credit;tb.push(['1-125','Aset Neto (penyeimbang neraca saldo)',0,netAssets]);credit+=netAssets;
+  const ns=[['NERACA SALDO'],['Finelda Personal Finance'],['Periode: Seluruh Periode s.d. '+lastDate],['(Disajikan dalam Rupiah)'],[],['NO. AKUN','NAMA AKUN','DEBIT','KREDIT'],...tb,['TOTAL', '',debit,credit],['SELISIH','','',debit-credit]];
+  makeSheet('NS',ns,[14,40,22,22],{titleRows:[1],subRows:[2,3,4],headerRows:[6],totalRows:[7+tb.length,8+tb.length],freeze:{xSplit:2,ySplit:6},filter:`A6:D${6+tb.length}`});
+  // DATABASE: daftar transaksi mentah untuk memudahkan pemeriksaan dan rekonsiliasi.
+  const dbRows=[['DATABASE TRANSAKSI'],['Tanggal','Dompet','Kategori','Uraian Detail','Pemasukan','Pengeluaran','Jenis','Transfer'],...allTx.map(t=>[t.date?new Date(t.date+'T00:00:00'):null,label(t.pocket),t.category||'',t.detail||'',Number(t.income)||0,Number(t.expense)||0,t.kind||'',t.transfer?'Ya':'Tidak'])];
+  makeSheet('DATABASE',dbRows,[14,25,25,42,18,18,16,14],{titleRows:[1],headerRows:[2],freeze:{xSplit:1,ySplit:2},filter:`A2:H${dbRows.length}`});
+  XLSX.writeFile(wb,'Finelda-Laporan-Keuangan.xlsx');
+ }catch(err){console.error(err);alert('Gagal membuat Excel: '+err.message)}
+}
 function importExcel(e){let file=e.target.files[0];if(!file)return;if(!window.XLSX){alert('Library Excel belum termuat.');return}let reader=new FileReader();reader.onload=ev=>{try{let wb=XLSX.read(ev.target.result,{type:'array',cellDates:true});let rows=[],seen=new Set();for(let sn of wb.SheetNames){let norm=sn.toLowerCase();if(!['petty cash','laporan transaksi kas','bank','laporan transaksi bank'].includes(norm))continue;let data=XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,defval:null});let bank=norm.includes('bank');for(let i=0;i<data.length;i++){let r=data[i];let date=r[1],category=r[2],detail=r[3],pocket=bank?r[4]:'Kas Tunai',inc=Number(r[5])||0,exp=Number(r[6])||0;if(!date||(!inc&&!exp)||String(category||'').toLowerCase().includes('saldo awal'))continue;let d=date instanceof Date?date.toISOString().slice(0,10):String(date).slice(0,10);let p=POCKETS.find(x=>x.toLowerCase()===String(pocket||'').toLowerCase()||pocketLabel(x).toLowerCase()===String(pocket||'').toLowerCase())||POCKETS.find(x=>pocketLabel(x).toLowerCase().includes(String(pocket||'').toLowerCase()))||'Kas Tunai';let key=[d,p,category,detail,inc,exp].join('|');if(seen.has(key))continue;seen.add(key);let acct=ACCOUNTS.find(a=>a[1]===category||a[1].toLowerCase()===String(category||'').toLowerCase());let kind=acct?.[2]||'expense';if(String(category||'').toLowerCase()==='piutang')kind='receivable';let isTransfer=(!category||String(detail||'').toLowerCase().includes('mutasi dana'))&&(String(detail||'').toLowerCase().includes('mutasi')||!category);rows.push({date:d,pocket:p,category:String(category||(isTransfer?'Transfer':'Lainnya')),detail:String(detail||''),income:inc,expense:exp,kind:isTransfer?'transfer':kind,transfer:isTransfer,id:Date.now()+Math.random()})}}if(!rows.length){alert('Tidak ditemukan transaksi. Format yang didukung: sheet PETTY CASH dan BANK, dengan kolom tanggal, keterangan, uraian, kantong, pemasukan, pengeluaran.');return}if(confirm(`Ditemukan ${rows.length} transaksi. Tambahkan ke data aplikasi?`)){state.transactions.push(...rows);save();render();alert('Import selesai. Periksa kembali kategori dan rekening hasil impor.')}}catch(err){alert('Gagal membaca Excel: '+err.message)}e.target.value=''};reader.readAsArrayBuffer(file)}
 render();
 </script></body></html>
