@@ -21,12 +21,58 @@ header.bg-white{background:rgba(255,250,247,.92)!important;border-color:var(--ro
 .brand-mark{display:flex;align-items:center;gap:12px}.brand-mark svg{width:54px;height:58px;flex:none}.brand-name{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:2rem;line-height:1;color:var(--rose-deep);letter-spacing:-1px}.brand-tag{font-size:11px;color:var(--muted);letter-spacing:.03em;margin-top:5px}
 .action-btn{padding:6px 10px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid var(--rose-line);background:#fff4f6;color:var(--rose-deep);margin-right:4px}.action-btn.delete{background:#fff0f1;color:#bf5e75}.action-btn:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:640px){.brand-name{font-size:1.7rem}.brand-mark svg{width:46px;height:50px}th,td{padding:9px 10px}}
+
+
+/* Finelda Soft Dark Pastel refresh — visual-only theme overrides */
+:root{
+ --rose:#c99bb2;--rose-deep:#e0b8ca;--rose-soft:#5a4b5c;--rose-line:#6d6070;
+ --ivory:#494451;--sage:#9eae9c;--sage-soft:#4b5a53;--ink:#f0eaf0;--muted:#c1b6c5;
+ color-scheme:dark;
+}
+html{background:#393541}
+body{background:linear-gradient(135deg,#393541 0%,#423c49 52%,#48414c 100%);color:#f0eaf0}
+#appShell, #authGate{color:#f0eaf0}
+.panel{background:rgba(79,71,86,.94);border:1px solid #665b6c;box-shadow:0 9px 26px rgba(15,12,20,.18)}
+header.bg-white{background:rgba(51,47,60,.96)!important;border-color:#625768!important;backdrop-filter:blur(14px)}
+.navbtn{color:#e2c8d5;background:#494250;border:1px solid #625768}
+.navbtn:hover{background:#5b4e60}
+.navbtn.active{background:linear-gradient(135deg,#9d7894,#806b8e);color:#fff;box-shadow:0 5px 14px rgba(20,15,26,.22)}
+.field{background:#3f3a47;color:#f3edf3;border:1px solid #716578}
+.field::placeholder{color:#a99eae;opacity:1}
+.field:focus{border-color:#c99bb2;box-shadow:0 0 0 3px rgba(201,155,178,.18)}
+.field option{background:#494351;color:#f3edf3}
+.btn.primary{background:linear-gradient(135deg,#a9829d,#887394);color:#fff;box-shadow:0 5px 14px rgba(15,12,20,.2)}
+.btn.secondary{background:#5a4d60;color:#f0dce7;border:1px solid #76677b}
+.muted{color:#c1b6c5}
+th,td{border-bottom:1px solid #625768;color:#eee7ef}
+th{color:#e0c5d5;background:#514858}
+tbody tr:nth-child(even){background:rgba(255,255,255,.025)}
+tbody tr:hover{background:rgba(201,155,178,.09)}
+h2,h3{color:#ead8e5}
+.brand-name{color:#e0b8ca}
+.brand-tag{color:#c1b6c5}
+#authGate .panel{background:rgba(79,71,86,.97);border:1px solid #76677b;box-shadow:0 18px 48px rgba(15,12,20,.28)}
+#authGate h1{color:#e0b8ca}
+dialog{border:1px solid #76677b;color:#f0eaf0;background:#494451;box-shadow:0 18px 48px rgba(15,12,20,.32)}
+dialog::backdrop{background:rgba(15,12,20,.62);backdrop-filter:blur(4px)}
+.action-btn{border:1px solid #76677b;background:#5a4d60;color:#f0dce7}
+.action-btn.delete{background:#654b59;color:#f3d5df;border-color:#896779}
+.border-pink-100{border-color:#625768!important}
+.border-slate-200{border-color:#625768!important}
+.bg-slate-100{background:#665e6d!important}
+hr{border-color:#6b6071}
+#chart .bg-slate-100{background:#665e6d!important}
+#chart b{color:#f0eaf0}
+::selection{background:#8b718e;color:#fff}
+:focus-visible{outline:2px solid #d7b2c7;outline-offset:2px}
+@media(max-width:640px){.panel{box-shadow:0 6px 18px rgba(15,12,20,.16)}}
+
 </style></head>
 <body>
 <!-- Finelda Soft Feminine Minimalist: pink dusty, ivory, sage -->
 <div id="authGate" class="min-h-screen flex items-center justify-center p-4">
  <div class="panel w-full max-w-md p-6 space-y-4">
-  <div class="text-center"><div class="brand-mark justify-center mb-3"><svg viewBox="0 0 64 72" aria-hidden="true"><path d="M32 43V20" stroke="#8e9d72" stroke-width="3" stroke-linecap="round"/><path d="M32 34C17 33 17 18 23 14c6-4 9 5 9 12 1-7 5-16 11-12 6 5 3 18-11 20Z" fill="#f5b1c0" stroke="#d9859b" stroke-width="2"/><path d="M31 43C18 31 9 40 17 47c5 4 11 1 15-2 5 4 12 7 16 1 4-7-6-15-17-3Z" fill="#aab58f"/><path d="M24 50q8 7 16 0" fill="none" stroke="#8e9d72" stroke-width="2" stroke-linecap="round"/></svg><div><div class="brand-name">Finelda</div><div class="brand-tag">Kelola Keuangan, Raih Tenang ♡</div></div></div><p class="text-sm muted">Masuk untuk membuka dan menyinkronkan data Finelda di perangkatmu.</p></div>
+  <div class="text-center"><div class="brand-mark justify-center mb-3"><svg viewBox="0 0 64 72" aria-hidden="true"><path d="M32 43V20" stroke="#9eae9c" stroke-width="3" stroke-linecap="round"/><path d="M32 34C17 33 17 18 23 14c6-4 9 5 9 12 1-7 5-16 11-12 6 5 3 18-11 20Z" fill="#c99bb2" stroke="#a9829d" stroke-width="2"/><path d="M31 43C18 31 9 40 17 47c5 4 11 1 15-2 5 4 12 7 16 1 4-7-6-15-17-3Z" fill="#9eae9c"/><path d="M24 50q8 7 16 0" fill="none" stroke="#9eae9c" stroke-width="2" stroke-linecap="round"/></svg><div><div class="brand-name">Finelda</div><div class="brand-tag">Kelola Keuangan, Raih Tenang ♡</div></div></div><p class="text-sm muted">Masuk untuk membuka dan menyinkronkan data Finelda di perangkatmu.</p></div>
   <div class="flex gap-2"><button id="showLogin" class="btn primary flex-1" type="button">Masuk</button><button id="showRegister" class="btn secondary flex-1" type="button">Buat akun</button></div>
   <form id="loginForm" class="space-y-3"><label class="block text-sm">Email<input id="loginEmail" type="email" required autocomplete="email" class="field mt-1"></label><label class="block text-sm">Password<input id="loginPassword" type="password" required autocomplete="current-password" class="field mt-1"></label><button class="btn primary w-full" type="submit">Masuk ke Finelda</button></form>
   <form id="registerForm" class="space-y-3 hidden"><label class="block text-sm">Email<input id="registerEmail" type="email" required autocomplete="email" class="field mt-1"></label><label class="block text-sm">Password<input id="registerPassword" type="password" required minlength="6" autocomplete="new-password" class="field mt-1"></label><p class="text-xs muted">Gunakan password minimal 6 karakter. Simpan password dengan aman.</p><button class="btn primary w-full" type="submit">Buat akun Finelda</button></form>
@@ -36,7 +82,7 @@ header.bg-white{background:rgba(255,250,247,.92)!important;border-color:var(--ro
 <div id="appShell" class="hidden">
 <header class="bg-white border-b border-slate-200">
  <div class="max-w-7xl mx-auto px-4 py-5 flex flex-wrap items-center justify-between gap-3">
-  <div class="brand-mark"><svg viewBox="0 0 64 72" aria-hidden="true"><path d="M32 43V20" stroke="#8e9d72" stroke-width="3" stroke-linecap="round"/><path d="M32 34C17 33 17 18 23 14c6-4 9 5 9 12 1-7 5-16 11-12 6 5 3 18-11 20Z" fill="#f5b1c0" stroke="#d9859b" stroke-width="2"/><path d="M31 43C18 31 9 40 17 47c5 4 11 1 15-2 5 4 12 7 16 1 4-7-6-15-17-3Z" fill="#aab58f"/></svg><div><div class="brand-name">Finelda</div><div class="brand-tag">Kelola Keuangan, Raih Tenang ♡</div><p class="text-xs muted mt-1">Catat, pantau, dan pahami arus keuanganmu.</p></div></div>
+  <div class="brand-mark"><svg viewBox="0 0 64 72" aria-hidden="true"><path d="M32 43V20" stroke="#9eae9c" stroke-width="3" stroke-linecap="round"/><path d="M32 34C17 33 17 18 23 14c6-4 9 5 9 12 1-7 5-16 11-12 6 5 3 18-11 20Z" fill="#c99bb2" stroke="#a9829d" stroke-width="2"/><path d="M31 43C18 31 9 40 17 47c5 4 11 1 15-2 5 4 12 7 16 1 4-7-6-15-17-3Z" fill="#9eae9c"/></svg><div><div class="brand-name">Finelda</div><div class="brand-tag">Kelola Keuangan, Raih Tenang ♡</div><p class="text-xs muted mt-1">Catat, pantau, dan pahami arus keuanganmu.</p></div></div>
   <div class="flex gap-2 flex-wrap items-center"><span id="signedInEmail" class="text-xs muted"></span><button class="btn secondary" type="button" onclick="logoutFinelda()">Keluar</button><button class="btn secondary" onclick="document.getElementById('importFile').click()">Import Excel</button><button class="btn primary" onclick="exportExcel()">Export Excel</button><input id="importFile" type="file" accept=".xlsx,.xls" class="hidden" onchange="importExcel(event)"></div>
  </div>
 </header>
@@ -205,7 +251,7 @@ document.getElementById('walletAddForm').onsubmit=e=>{
 };
 function render(){refreshPockets();refreshPocketSelects();renderWalletManager();buildOpeningForm();let tx=sortTx(selected()),b=balances(),sumIn=tx.filter(t=>!t.transfer&&t.kind==='income').reduce((s,t)=>s+(+t.income||0),0),sumOut=tx.filter(t=>!t.transfer&&t.kind==='expense').reduce((s,t)=>s+(+t.expense||0),0);
 document.getElementById('pockets').innerHTML=POCKETS.map(p=>`<div class="panel p-3"><div class="text-xs muted">${p}</div><div class="font-bold mt-1">${money(b[p])}</div></div>`).join('');
-document.getElementById('chart').innerHTML=[['Pemasukan',sumIn,'#16a34a'],['Pengeluaran',sumOut,'#e11d48']].map(([n,v,c])=>`<div><div class="flex justify-between text-sm mb-1"><span>${n}</span><b>${money(v)}</b></div><div class="h-3 rounded-full bg-slate-100 overflow-hidden"><div style="height:100%;width:${Math.max(0,Math.min(100,v/Math.max(sumIn,sumOut,1)*100))}%;background:${c}"></div></div></div>`).join('');
+document.getElementById('chart').innerHTML=[['Pemasukan',sumIn,'#9eae9c'],['Pengeluaran',sumOut,'#c987a3']].map(([n,v,c])=>`<div><div class="flex justify-between text-sm mb-1"><span>${n}</span><b>${money(v)}</b></div><div class="h-3 rounded-full bg-slate-100 overflow-hidden"><div style="height:100%;width:${Math.max(0,Math.min(100,v/Math.max(sumIn,sumOut,1)*100))}%;background:${c}"></div></div></div>`).join('');
 renderRecentTransactions(tx);
 renderCash(tx,b);renderBank();renderIncome(tx);renderBalance(b,tx)
 }
