@@ -66,6 +66,12 @@ hr{border-color:#6b6071}
 ::selection{background:#8b718e;color:#fff}
 :focus-visible{outline:2px solid #d7b2c7;outline-offset:2px}
 @media(max-width:640px){.panel{box-shadow:0 6px 18px rgba(15,12,20,.16)}}
+/* Mode Desktop: paksa layout aplikasi lebih lebar di layar HP; data tetap responsif dan tidak disentuh. */
+#appShell.desktop-view{min-width:1120px;width:1120px}
+#appShell.desktop-view header>div,#appShell.desktop-view main{min-width:1120px;max-width:1280px}
+#appShell.desktop-view #nav{flex-wrap:nowrap;overflow-x:auto}
+body:has(#appShell.desktop-view){overflow-x:auto}
+#viewModeToggle{white-space:nowrap}
 
 </style></head>
 <body>
@@ -83,7 +89,7 @@ hr{border-color:#6b6071}
 <header class="bg-white border-b border-slate-200">
  <div class="max-w-7xl mx-auto px-4 py-5 flex flex-wrap items-center justify-between gap-3">
   <div class="brand-mark"><svg viewBox="0 0 64 72" aria-hidden="true"><path d="M32 43V20" stroke="#9eae9c" stroke-width="3" stroke-linecap="round"/><path d="M32 34C17 33 17 18 23 14c6-4 9 5 9 12 1-7 5-16 11-12 6 5 3 18-11 20Z" fill="#c99bb2" stroke="#a9829d" stroke-width="2"/><path d="M31 43C18 31 9 40 17 47c5 4 11 1 15-2 5 4 12 7 16 1 4-7-6-15-17-3Z" fill="#9eae9c"/></svg><div><div class="brand-name">Finelda</div><div class="brand-tag">Kelola Keuangan, Raih Tenang ♡</div><p class="text-xs muted mt-1">Catat, pantau, dan pahami arus keuanganmu.</p></div></div>
-  <div class="flex gap-2 flex-wrap items-center"><span id="signedInEmail" class="text-xs muted"></span><button class="btn secondary" type="button" onclick="logoutFinelda()">Keluar</button><button class="btn secondary" onclick="document.getElementById('importFile').click()">Import Excel</button><button class="btn primary" onclick="exportExcel()">Export Excel</button><input id="importFile" type="file" accept=".xlsx,.xls" class="hidden" onchange="importExcel(event)"></div>
+  <div class="flex gap-2 flex-wrap items-center"><span id="signedInEmail" class="text-xs muted"></span><button id="viewModeToggle" class="btn secondary" type="button" aria-pressed="false">Mode Desktop</button><button class="btn secondary" type="button" onclick="logoutFinelda()">Keluar</button><button class="btn secondary" onclick="document.getElementById('importFile').click()">Import Excel</button><button class="btn primary" onclick="exportExcel()">Export Excel</button><input id="importFile" type="file" accept=".xlsx,.xls" class="hidden" onchange="importExcel(event)"></div>
  </div>
 </header>
 <main class="max-w-7xl mx-auto p-4 space-y-5">
@@ -200,6 +206,10 @@ document.addEventListener('focusin',e=>{const el=e.target;if(el.matches('[data-r
 document.addEventListener('input',e=>{const el=e.target;if(!el.matches('[data-rupiah]'))return;const old=el.value,pos=el.selectionStart??old.length,digitsBefore=old.slice(0,pos).replace(/\D/g,'').length,digits=old.replace(/\D/g,'');const formatted=digits?formatRupiah(digits):'';el.value=formatted;let next=0,count=0;while(next<formatted.length&&count<digitsBefore){if(/\d/.test(formatted[next]))count++;next++}el.setSelectionRange(next,next)});
 document.addEventListener('focusout',e=>{const el=e.target;if(el.matches('[data-rupiah]')&&!el.value.trim())el.value='0'});
 const today=()=>new Date().toISOString().slice(0,10);
+// Preferensi tampilan hanya disimpan di perangkat ini, terpisah dari data keuangan Firebase.
+function applyFineldaViewMode(){const desktop=localStorage.getItem('fineldaViewMode')==='desktop';const shell=document.getElementById('appShell');if(shell)shell.classList.toggle('desktop-view',desktop);const btn=document.getElementById('viewModeToggle');if(btn){btn.textContent=desktop?'Mode Mobile':'Mode Desktop';btn.setAttribute('aria-pressed',String(desktop));btn.title=desktop?'Kembali ke tampilan HP':'Gunakan tampilan lebar seperti komputer'}}
+applyFineldaViewMode();
+document.getElementById('viewModeToggle').addEventListener('click',()=>{const desktop=localStorage.getItem('fineldaViewMode')!=='desktop';localStorage.setItem('fineldaViewMode',desktop?'desktop':'mobile');applyFineldaViewMode()});
 const firebaseConfig={apiKey:'AIzaSyBWuJh97DkeQ529aValvJkp7SQYy2kX5ow',authDomain:'finelda-myfinance.firebaseapp.com',projectId:'finelda-myfinance',storageBucket:'finelda-myfinance.firebasestorage.app',messagingSenderId:'175419298624',appId:'1:175419298624:web:e60f47a183757f506e20a5'};
 firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth(), db=firebase.firestore();
