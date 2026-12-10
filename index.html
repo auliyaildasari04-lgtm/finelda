@@ -126,7 +126,7 @@ body:has(#appShell.desktop-view){overflow-x:auto}
   <span id="profileAvatar" class="profile-avatar">F</span><span class="min-w-0 flex-1"><strong id="profileName" class="block truncate">Profil saya</strong><small id="profileEmail" class="block muted truncate">email</small><small class="block mt-1" style="color:#d8b7cb">Edit profil ›</small></span>
  </button>
  <nav class="flex flex-col gap-2 pb-4" id="nav">
-  <button class="navbtn active" data-tab="dashboard">Dashboard</button><button class="navbtn" data-tab="cash">Transaksi Kas</button><button class="navbtn" data-tab="bank">Transaksi Bank</button><button class="navbtn" data-tab="income">Pendapatan & Pengeluaran</button><button class="navbtn" data-tab="budgets">Anggaran Bulanan</button><button class="navbtn" data-tab="analytics">Analisis Grafik</button><button class="navbtn" data-tab="balance">Posisi Keuangan & NS</button><button class="navbtn" data-tab="wallets">Kelola Dompet</button>
+  <button class="navbtn active" data-tab="dashboard">Dashboard</button><button class="navbtn" data-tab="cash">Transaksi Kas</button><button class="navbtn" data-tab="bank">Transaksi Bank</button><button class="navbtn" data-tab="income">Pendapatan & Pengeluaran</button><button class="navbtn" data-tab="budgets">Anggaran Bulanan</button><button class="navbtn" data-tab="analytics">Analisis Grafik</button><button class="navbtn" data-tab="monthlyReport">Rekap Bulanan</button><button class="navbtn" data-tab="balance">Posisi Keuangan & NS</button><button class="navbtn" data-tab="wallets">Kelola Dompet</button>
  </nav>
  <div class="mt-auto border-t pt-4 space-y-2" style="border-color:#76677b">
   <button class="profile-action" type="button" onclick="document.getElementById('importFile').click();closeSideMenu()">⇧ Import Excel</button>
@@ -185,6 +185,15 @@ body:has(#appShell.desktop-view){overflow-x:auto}
   <div class="panel p-5"><div class="flex flex-wrap justify-between items-center gap-2 mb-3"><div><h3 class="font-bold">Tren pemasukan & pengeluaran</h3><p class="text-xs muted">Perbandingan enam bulan terakhir sampai bulan terpilih.</p></div><div class="flex gap-3 text-xs"><span><i class="inline-block w-2.5 h-2.5 rounded-sm mr-1" style="background:#9eae9c"></i>Pemasukan</span><span><i class="inline-block w-2.5 h-2.5 rounded-sm mr-1" style="background:#c99bb2"></i>Pengeluaran</span></div></div><div id="monthlyChart" class="overflow-x-auto"></div></div>
   <div class="grid lg:grid-cols-2 gap-4"><div class="panel p-5"><h3 class="font-bold mb-1">Pengeluaran per kategori</h3><p class="text-xs muted mb-4">Bulan yang dipilih, diurutkan dari terbesar.</p><div id="categoryChart" class="space-y-3"></div></div><div class="panel p-5"><h3 class="font-bold mb-1">Ringkasan bulan terpilih</h3><p class="text-xs muted mb-4">Hanya transaksi pemasukan dan pengeluaran, tidak termasuk transfer.</p><div id="monthlyInsight" class="space-y-3"></div></div></div>
   <p class="text-xs muted">Catatan: grafik dihitung langsung dari transaksi tersimpan. Saldo awal dompet dan transfer antar-dompet tidak dihitung sebagai pemasukan atau pengeluaran.</p>
+ </section>
+ <section id="monthlyReport" class="tab hidden space-y-4">
+  <div class="flex flex-wrap items-end justify-between gap-3"><div><h2 class="text-xl font-bold">Rekap Keuangan Bulanan</h2><p class="text-sm muted">Ringkasan pemasukan, pengeluaran, saldo rekening, dan liabilitas pada bulan terpilih.</p></div><label class="text-sm">Pilih bulan<input id="reportMonth" type="month" class="field mt-1" onchange="renderMonthlyReport()"></label></div>
+  <div id="monthlyReportCards" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+  <div class="grid lg:grid-cols-2 gap-4">
+   <div class="panel p-5"><h3 class="font-bold mb-3">Perubahan saldo kas & rekening</h3><div class="tablewrap"><table class="w-full text-sm"><thead><tr><th>Kas / Rekening</th><th>Saldo awal</th><th>Saldo akhir</th></tr></thead><tbody id="monthlyWalletRows"></tbody></table></div></div>
+   <div class="panel p-5"><h3 class="font-bold mb-3">Perubahan liabilitas</h3><div class="tablewrap"><table class="w-full text-sm"><thead><tr><th>Akun liabilitas</th><th>Saldo awal</th><th>Saldo akhir</th></tr></thead><tbody id="monthlyLiabilityRows"></tbody></table></div></div>
+  </div>
+  <div class="panel p-5"><h3 class="font-bold mb-2">Catatan periode</h3><p id="monthlyReportNote" class="text-sm muted"></p></div>
  </section>
  <section id="wallets" class="tab hidden space-y-4">
   <div><h2 class="text-xl font-bold">Kelola Dompet & Akun</h2><p class="text-sm muted">Atur nama dan jenis dompet sesuai kebutuhanmu. Pengaturan ini tersimpan khusus di akunmu.</p></div>
@@ -348,7 +357,7 @@ function render(){refreshPockets();refreshPocketSelects();renderWalletManager();
 document.getElementById('pockets').innerHTML=POCKETS.map(p=>`<div class="panel p-3"><div class="text-xs muted">${p}</div><div class="font-bold mt-1">${money(b[p])}</div></div>`).join('');
 document.getElementById('chart').innerHTML=[['Pemasukan',sumIn,'#9eae9c'],['Pengeluaran',sumOut,'#c987a3']].map(([n,v,c])=>`<div><div class="flex justify-between text-sm mb-1"><span>${n}</span><b>${money(v)}</b></div><div class="h-3 rounded-full bg-slate-100 overflow-hidden"><div style="height:100%;width:${Math.max(0,Math.min(100,v/Math.max(sumIn,sumOut,1)*100))}%;background:${c}"></div></div></div>`).join('');
 renderRecentTransactions(tx);
-renderCash(tx,b);renderBank();renderIncome(tx);renderBudgets();renderAnalytics();renderBalance(b,tx)
+renderCash(tx,b);renderBank();renderIncome(tx);renderBudgets();renderAnalytics();renderMonthlyReport();renderBalance(b,tx)
 }
 function renderRecentTransactions(source){
  const tx=source||sortTx(selected());
@@ -406,6 +415,22 @@ function renderAnalytics(){
  const count=chosen.length,largest=entries[0];
  document.getElementById('monthlyInsight').innerHTML=`<div class="flex justify-between gap-3 py-2 border-b" style="border-color:#6d6070"><span class="text-sm muted">Jumlah transaksi</span><b>${count}</b></div><div class="flex justify-between gap-3 py-2 border-b" style="border-color:#6d6070"><span class="text-sm muted">Kategori pengeluaran</span><b>${entries.length}</b></div><div class="py-2"><div class="text-sm muted">Pengeluaran terbesar</div><div class="font-semibold mt-1">${largest?esc(largest[0]):'Belum ada data'}</div><div class="text-sm" style="color:#e0b8ca">${largest?money(largest[1]):'—'}</div></div><div class="rounded-xl p-3 text-sm" style="background:rgba(158,174,156,.12);border:1px solid #6d6070">${count?`Bulan ini ${net>=0?'surplus':'defisit'} sebesar <b>${money(Math.abs(net))}</b>.`:'Belum ada transaksi untuk dianalisis.'}</div>`;
 }
+
+function balancesAtDate(cutoff){const b={...state.opening};POCKETS.forEach(p=>b[p]=Number(b[p])||0);state.transactions.filter(t=>String(t.date||'')<=cutoff).forEach(t=>{b[t.pocket]=(b[t.pocket]||0)+amount(t)});return b}
+function liabilitiesAtDate(cutoff){const a={};ACCOUNTS.forEach(x=>a[x[1]]=0);Object.entries(state.openingLiabilities||{}).forEach(([k,v])=>a[k]=Number(v)||0);a['Piutang']=Number(state.openingReceivable)||0;state.transactions.filter(t=>String(t.date||'')<=cutoff).forEach(t=>{if(t.transfer){if(t.debtPayment&&t.debtAccount){const v=Number(t.expense)||0;a[t.debtAccount]=(a[t.debtAccount]||0)-v;if(t.debtIncreaseAccount)a[t.debtIncreaseAccount]=(a[t.debtIncreaseAccount]||0)+v;}return}const acct=ACCOUNTS.find(x=>x[1]===t.category);if(!acct)return;if(acct[2]==='receivable')a[acct[1]]+=Number(t.expense||0)-Number(t.income||0);else if(acct[2]==='liability')a[acct[1]]+=Number(t.income||0)-Number(t.expense||0)});return a}
+function renderMonthlyReport(){
+ const month=document.getElementById('reportMonth')?.value||today().slice(0,7);if(!/^\d{4}-\d{2}$/.test(month))return;
+ const first=month+'-01',next=new Date(Number(month.slice(0,4)),Number(month.slice(5,7)),1,12),last=new Date(next.getTime()-86400000).toISOString().slice(0,10),before=new Date(Number(month.slice(0,4)),Number(month.slice(5,7))-1,0,12).toISOString().slice(0,10);
+ const rows=state.transactions.filter(t=>String(t.date||'')>=first&&String(t.date||'')<=last),normal=rows.filter(t=>!t.transfer),income=normal.filter(t=>t.kind==='income').reduce((a,t)=>a+(Number(t.income)||0),0),expense=normal.filter(t=>t.kind==='expense').reduce((a,t)=>a+(Number(t.expense)||0),0),net=income-expense;
+ const openB=balancesAtDate(before),closeB=balancesAtDate(last),openL=liabilitiesAtDate(before),closeL=liabilitiesAtDate(last),assetOpen=Object.values(openB).reduce((a,v)=>a+(Number(v)||0),0)+(openL['Piutang']||0),assetClose=Object.values(closeB).reduce((a,v)=>a+(Number(v)||0),0)+(closeL['Piutang']||0),liabNames=['Utang Jangka Pendek','Utang Jangka Panjang','Titipan Mas Husni','Titipan Tab. Karimunjawa'],liabOpen=liabNames.reduce((a,n)=>a+(openL[n]||0),0),liabClose=liabNames.reduce((a,n)=>a+(closeL[n]||0),0);
+ const monthLabel=new Date(first+'T12:00:00').toLocaleDateString('id-ID',{month:'long',year:'numeric'});
+ const cards=[['Total pemasukan',money(income)],['Total pengeluaran',money(expense)],['Surplus / (defisit)',money(net)],['Total aset · awal → akhir',money(assetOpen)+' → '+money(assetClose)],['Total liabilitas · awal → akhir',money(liabOpen)+' → '+money(liabClose)],['Catatan transaksi',String(rows.length)]];
+ document.getElementById('monthlyReportCards').innerHTML=cards.map(([label,value],i)=>`<div class="panel p-4"><div class="text-sm muted">${label}</div><div class="text-lg font-bold mt-1" ${i===2?`style="color:${net>=0?'#9eae9c':'#d98ba5'}"`:''}>${value}</div></div>`).join('');
+ document.getElementById('monthlyWalletRows').innerHTML=POCKETS.map(p=>`<tr><td>${esc(pocketLabel(p))}</td><td>${money(openB[p]||0)}</td><td>${money(closeB[p]||0)}</td></tr>`).join('')||'<tr><td colspan="3">Belum ada rekening.</td></tr>';
+ document.getElementById('monthlyLiabilityRows').innerHTML=liabNames.map(n=>`<tr><td>${esc(n)}</td><td>${money(openL[n]||0)}</td><td>${money(closeL[n]||0)}</td></tr>`).join('');
+ document.getElementById('monthlyReportNote').innerHTML=`Rekap ${monthLabel}. Saldo awal dihitung sampai hari terakhir sebelum bulan terpilih, sedangkan saldo akhir dihitung sampai ${last}. Transfer antar-rekening tidak dihitung sebagai pemasukan atau pengeluaran, tetapi tetap memengaruhi saldo rekening. Saldo liabilitas mengikuti transaksi dan pembayaran utang yang tercatat.`;
+}
+const reportMonthInput=document.getElementById('reportMonth');if(reportMonthInput)reportMonthInput.value=today().slice(0,7);
 
 function renderBalance(b,tx){let mv=accountMovements(),recv=mv['Piutang']||0,asset=Object.values(b).reduce((s,v)=>s+v,0)+recv,liabs=['Utang Jangka Pendek','Utang Jangka Panjang','Titipan Mas Husni','Titipan Tab. Karimunjawa'].reduce((s,n)=>s+(mv[n]||0),0),equity=asset-liabs;
 document.getElementById('balanceCards').innerHTML=[['Total Aktiva',asset],['Total Liabilitas',liabs],['Ekuitas Penyeimbang',equity]].map(([n,v])=>`<div class="panel p-4"><div class="text-sm muted">${n}</div><div class="text-xl font-bold">${money(v)}</div></div>`).join('');
