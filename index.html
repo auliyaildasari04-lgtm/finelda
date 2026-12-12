@@ -98,6 +98,45 @@ body:has(#appShell.desktop-view){overflow-x:auto}
 #cropControls input{accent-color:#c99bb2;width:100%}
 @media(min-width:768px){#sideMenu{width:340px}}
 
+/* Tema Light Pastel: CSS-only, tanpa library atau aset tambahan. */
+html[data-finelda-theme="light"]{color-scheme:light;background:#fffaf8}
+html[data-finelda-theme="light"] body{background:linear-gradient(135deg,#fffaf8 0%,#fff1f3 55%,#fbf4ee 100%);color:#563944}
+html[data-finelda-theme="light"] #appShell,html[data-finelda-theme="light"] #authGate{color:#563944}
+html[data-finelda-theme="light"] .panel{background:rgba(255,255,255,.9);border:1px solid #f4ccd6;box-shadow:0 8px 26px rgba(169,88,112,.07)}
+html[data-finelda-theme="light"] header.bg-white{background:rgba(255,250,247,.96)!important;border-color:#f4ccd6!important}
+html[data-finelda-theme="light"] .navbtn{color:#a95870;background:#fff5f6;border-color:transparent}
+html[data-finelda-theme="light"] .navbtn:hover{background:#fbe6eb}
+html[data-finelda-theme="light"] .navbtn.active{background:linear-gradient(135deg,#e99aae,#d77f98);color:#fff}
+html[data-finelda-theme="light"] .field{background:#fffdfc;color:#563944;border-color:#f4ccd6}
+html[data-finelda-theme="light"] .field::placeholder{color:#967d84}
+html[data-finelda-theme="light"] .field option{background:#fffdfc;color:#563944}
+html[data-finelda-theme="light"] .btn.primary{background:linear-gradient(135deg,#e99aae,#d77f98);color:#fff}
+html[data-finelda-theme="light"] .btn.secondary{background:#f9e9ec;color:#a95870;border:1px solid #f4ccd6}
+html[data-finelda-theme="light"] .muted{color:#967d84}
+html[data-finelda-theme="light"] th,html[data-finelda-theme="light"] td{border-bottom-color:#f5e5e8;color:#563944}
+html[data-finelda-theme="light"] th{color:#9b7781;background:#fff4f5}
+html[data-finelda-theme="light"] tbody tr:nth-child(even){background:rgba(169,88,112,.025)}
+html[data-finelda-theme="light"] tbody tr:hover{background:rgba(217,133,155,.08)}
+html[data-finelda-theme="light"] h2,html[data-finelda-theme="light"] h3{color:#704654}
+html[data-finelda-theme="light"] .brand-name{color:#a95870}
+html[data-finelda-theme="light"] .brand-tag{color:#967d84}
+html[data-finelda-theme="light"] #sideMenu{background:#fffaf7;border-color:#f4ccd6}
+html[data-finelda-theme="light"] #sideMenu .menu-icon-btn{background:#fff4f6;color:#a95870;border-color:#f4ccd6}
+html[data-finelda-theme="light"] .profile-card{background:linear-gradient(135deg,#fff1f3,#fffaf7);border-color:#f4ccd6;color:#563944}
+html[data-finelda-theme="light"] .profile-action{background:#fff4f6;color:#a95870;border-color:#f4ccd6}
+html[data-finelda-theme="light"] dialog{border-color:#f4ccd6;color:#563944;background:#fffaf7}
+html[data-finelda-theme="light"] dialog::backdrop{background:rgba(74,43,54,.28)}
+html[data-finelda-theme="light"] .action-btn{border-color:#f4ccd6;background:#fff4f6;color:#a95870}
+html[data-finelda-theme="light"] .action-btn.delete{background:#fff0f1;color:#bf5e75}
+html[data-finelda-theme="light"] .border-pink-100,html[data-finelda-theme="light"] .border-slate-200{border-color:#f4ccd6!important}
+html[data-finelda-theme="light"] .bg-slate-100,html[data-finelda-theme="light"] #chart .bg-slate-100{background:#fbe6eb!important}
+html[data-finelda-theme="light"] #chart b{color:#563944}
+html[data-finelda-theme="light"] hr{border-color:#f4ccd6}
+html[data-finelda-theme="light"] ::selection{background:#f4ccd6;color:#563944}
+html[data-finelda-theme="light"] :focus-visible{outline:2px solid #d9859b;outline-offset:2px}
+html[data-finelda-theme="light"] #fineldaToast{background:#fffaf7;color:#563944;border-color:#aab58f;box-shadow:0 12px 34px rgba(169,88,112,.18)}
+html[data-finelda-theme="light"] #fineldaToast .toast-check{background:#aab58f;color:#fff}
+
 </style></head>
 <body>
 <!-- Finelda Soft Feminine Minimalist: pink dusty, ivory, sage -->
@@ -129,6 +168,12 @@ body:has(#appShell.desktop-view){overflow-x:auto}
   <button class="navbtn active" data-tab="dashboard">Dashboard</button><button class="navbtn" data-tab="cash">Transaksi Kas</button><button class="navbtn" data-tab="bank">Transaksi Bank</button><button class="navbtn" data-tab="income">Pendapatan & Pengeluaran</button><button class="navbtn" data-tab="budgets">Anggaran Bulanan</button><button class="navbtn" data-tab="analytics">Analisis Grafik</button><button class="navbtn" data-tab="monthlyReport">Rekap Bulanan</button><button class="navbtn" data-tab="balance">Posisi Keuangan & NS</button><button class="navbtn" data-tab="wallets">Kelola Kategori & Akun</button>
  </nav>
  <div class="mt-auto border-t pt-4 space-y-2" style="border-color:#76677b">
+  <label class="profile-action block text-sm" for="fineldaThemeSelect">🎨 Tema tampilan
+   <select id="fineldaThemeSelect" class="field mt-2" aria-label="Pilih tema Finelda">
+    <option value="dark">Soft Dark Pastel</option>
+    <option value="light">Light Pastel</option>
+   </select>
+  </label>
   <button class="profile-action" type="button" onclick="document.getElementById('importFile').click();closeSideMenu()">⇧ Import Excel</button>
   <button class="profile-action" type="button" onclick="exportExcel();closeSideMenu()">⇩ Export Excel</button>
   <button class="profile-action" type="button" onclick="closeSideMenu();logoutFinelda()">↪ Keluar</button>
@@ -269,6 +314,11 @@ document.addEventListener('focusin',e=>{const el=e.target;if(el.matches('[data-r
 document.addEventListener('input',e=>{const el=e.target;if(!el.matches('[data-rupiah]'))return;const old=el.value,pos=el.selectionStart??old.length,digitsBefore=old.slice(0,pos).replace(/\D/g,'').length,digits=old.replace(/\D/g,'');const formatted=digits?formatRupiah(digits):'';el.value=formatted;let next=0,count=0;while(next<formatted.length&&count<digitsBefore){if(/\d/.test(formatted[next]))count++;next++}el.setSelectionRange(next,next)});
 document.addEventListener('focusout',e=>{const el=e.target;if(el.matches('[data-rupiah]')&&!el.value.trim())el.value='0'});
 const today=()=>new Date().toISOString().slice(0,10);
+// Tema tampilan ringan disimpan lokal per perangkat; tidak mengubah atau mengirim data keuangan.
+function applyFineldaTheme(){const saved=localStorage.getItem('fineldaTheme')||'dark';const theme=saved==='light'?'light':'dark';document.documentElement.setAttribute('data-finelda-theme',theme);const picker=document.getElementById('fineldaThemeSelect');if(picker)picker.value=theme}
+applyFineldaTheme();
+const themePicker=document.getElementById('fineldaThemeSelect');
+if(themePicker)themePicker.addEventListener('change',()=>{localStorage.setItem('fineldaTheme',themePicker.value==='light'?'light':'dark');applyFineldaTheme()});
 // Preferensi tampilan hanya disimpan di perangkat ini, terpisah dari data keuangan Firebase.
 function applyFineldaViewMode(){const desktop=localStorage.getItem('fineldaViewMode')==='desktop';const shell=document.getElementById('appShell');if(shell)shell.classList.toggle('desktop-view',desktop);const btn=document.getElementById('viewModeToggle');if(btn){btn.textContent=desktop?'Mode Mobile':'Mode Desktop';btn.setAttribute('aria-pressed',String(desktop));btn.title=desktop?'Kembali ke tampilan HP':'Gunakan tampilan lebar seperti komputer'}}
 applyFineldaViewMode();
