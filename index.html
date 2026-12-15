@@ -23,59 +23,126 @@ header.bg-white{background:rgba(255,250,247,.92)!important;border-color:var(--ro
 @media(max-width:640px){.brand-name{font-size:1.7rem}.brand-mark svg{width:46px;height:50px}th,td{padding:9px 10px}}
 
 
-/* Finelda Cute Floral Lily — satu tema konsisten untuk seluruh menu */
-:root{--rose:#d98fa8;--rose-deep:#92516f;--rose-soft:#f9e8ef;--rose-line:#efd1df;--ivory:#fffaf7;--sage:#a9b89d;--sage-soft:#edf2e9;--ink:#563b4b;--muted:#987d8b;color-scheme:light}
-html{background:#fff7fa}
-body{background:radial-gradient(ellipse at 8% 5%,rgba(247,215,230,.72),transparent 30%),radial-gradient(ellipse at 95% 90%,rgba(226,211,239,.42),transparent 32%),linear-gradient(135deg,#fffaf8 0%,#fff0f5 52%,#f5eff8 100%);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif}
-#appShell,#authGate{color:var(--ink)}
-.panel{background:rgba(255,252,251,.94);border:1px solid #efd5e1;border-radius:24px;box-shadow:0 8px 24px rgba(145,83,112,.075)}
-header.bg-white{background:rgba(255,250,249,.94)!important;border-color:#efd5e1!important;backdrop-filter:blur(14px)}
-.navbtn{display:flex;align-items:center;gap:11px;padding:12px 15px;border-radius:16px;color:#85516b;background:#fff5f8;border:1px solid #f4e2e9;transition:background .18s,transform .18s}
-.navbtn:hover{background:#fbeaf0;transform:translateX(2px)}
-.navbtn.active{background:linear-gradient(135deg,#d99ab3,#b97f9e);color:#fff;border-color:transparent;box-shadow:0 6px 16px rgba(185,127,158,.22)}
-.nav-ico{width:30px;height:30px;display:inline-grid;place-items:center;flex:none;border-radius:10px;background:rgba(255,255,255,.68);font-size:16px}
-.navbtn.active .nav-ico{background:rgba(255,255,255,.22)}
-.field{width:100%;border:1px solid #efd5e1;border-radius:14px;padding:10px 12px;background:#fffdfd;color:#563b4b;outline:none}
-.field:focus{border-color:#d98fa8;box-shadow:0 0 0 3px rgba(217,143,168,.15)}
-.field::placeholder{color:#987d8b}.field option{background:#fffdfd;color:#563b4b}
-.btn{border-radius:14px;padding:10px 15px;font-weight:600;transition:.2s}.btn:hover{transform:translateY(-1px)}
-.btn.primary{background:linear-gradient(135deg,#d99ab3,#b97f9e);color:#fff;box-shadow:0 5px 14px rgba(185,127,158,.2)}
-.btn.secondary{background:#f8eaf0;color:#92516f;border:1px solid #efd5e1}
-.muted{color:#987d8b}th,td{border-bottom:1px solid #f2e3e9;color:#563b4b}th{background:#fff4f7;color:#98677f;font-size:12px}
-tbody tr:nth-child(even){background:rgba(169,88,112,.025)}tbody tr:hover{background:rgba(217,143,168,.08)}
-h2,h3{color:#70465d}hr{border-color:#efd5e1}
-#authGate .panel{background:rgba(255,252,251,.96);border-radius:28px;box-shadow:0 16px 42px rgba(145,83,112,.1)}
-#authGate h1{font-family:Georgia,serif;color:#92516f;font-size:2.2rem}
-dialog{border:1px solid #efd5e1;border-radius:22px;color:#563b4b;background:#fffaf7;box-shadow:0 18px 48px rgba(145,83,112,.18)}dialog::backdrop{background:rgba(74,43,54,.28);backdrop-filter:blur(3px)}
-.brand-mark{display:flex;align-items:center;gap:12px}.brand-mark svg{width:54px;height:58px;flex:none}.brand-name{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:2rem;line-height:1;color:#92516f;letter-spacing:-1px}.brand-tag{font-size:11px;color:#987d8b;letter-spacing:.03em;margin-top:5px}
-.action-btn{padding:6px 10px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid #efd5e1;background:#fff4f6;color:#92516f;margin-right:4px}.action-btn.delete{background:#fff0f1;color:#bf5e75}.action-btn:disabled{opacity:.45;cursor:not-allowed}
-#menuOverlay{position:fixed;inset:0;background:rgba(40,25,38,.42);z-index:80;opacity:0;pointer-events:none;transition:opacity .22s}#menuOverlay.open{opacity:1;pointer-events:auto}
-#sideMenu{position:fixed;z-index:90;top:0;bottom:0;left:0;width:min(86vw,340px);background:linear-gradient(165deg,#916b85 0%,#805d78 55%,#725f80 100%);border-right:1px solid #d9b9cb;box-shadow:18px 0 50px rgba(81,48,71,.24);transform:translateX(-105%);transition:transform .24s ease;display:flex;flex-direction:column;padding:18px;overflow-y:auto}
-#sideMenu.open{transform:translateX(0)}#sideMenu .brand-name{color:#fff7fb}
-#sideMenu .navbtn{width:100%;text-align:left;border-radius:16px;padding:11px 13px;color:#fff7fb;background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.12)}
-#sideMenu .navbtn:hover{background:rgba(255,255,255,.19)}#sideMenu .navbtn.active{background:linear-gradient(135deg,#e6b7cc,#c78eac);color:#69445d}
-#sideMenu .nav-ico{background:rgba(255,255,255,.18)}#sideMenu .navbtn.active .nav-ico{background:rgba(255,255,255,.42)}
-#sideMenu #nav{display:grid;gap:7px;overflow:visible;padding:0}
-.menu-icon-btn{width:44px;height:44px;border-radius:14px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.16);color:#fff;font-size:23px;display:grid;place-items:center}
-#sideMenu .profile-card{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.13);border-radius:18px;padding:13px;display:flex;align-items:center;gap:12px;text-align:left;width:100%;color:#fff8fb}
-.profile-avatar{width:54px;height:54px;border-radius:50%;flex:none;display:grid;place-items:center;overflow:hidden;background:#c78eac;color:#fff;font-weight:700;font-size:20px;border:2px solid #f1cddd}.profile-avatar img{width:100%;height:100%;object-fit:cover}
-#sideMenu .profile-action{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.12);color:#fff8fb;border-radius:13px;padding:10px 12px;text-align:left;width:100%}
-#sideMenu .muted{color:#f1dce7}#sideMenu:after{content:'✿  ✧  ❀';display:block;color:rgba(255,235,245,.42);font-size:24px;letter-spacing:12px;text-align:center;padding:12px 0 2px;pointer-events:none}
-#profileDialog{width:min(92vw,440px);padding:0;max-height:90vh;overflow:auto}#cropViewport{width:220px;height:220px;position:relative;overflow:hidden;border-radius:50%;background:#f7eaf0;border:3px solid #c99bb2;touch-action:none;cursor:grab;user-select:none}#cropViewport.dragging{cursor:grabbing}#cropImage{position:absolute;max-width:none;max-height:none;pointer-events:none;user-select:none}#cropControls input{accent-color:#c99bb2;width:100%}
-#fineldaToast{position:fixed;z-index:120;left:50%;bottom:24px;transform:translate(-50%,18px);opacity:0;pointer-events:none;background:#815d77;color:#fff8fb;border:1px solid #d6b1c5;border-radius:16px;padding:12px 18px;box-shadow:0 12px 34px rgba(81,48,71,.2);font-size:14px;font-weight:600;display:flex;align-items:center;gap:9px;max-width:calc(100vw - 32px);transition:opacity .22s ease,transform .22s ease}
-#fineldaToast.show{opacity:1;transform:translate(-50%,0)}#fineldaToast .toast-check{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#a9b89d;color:#fff;flex:none}
-#appShell.desktop-view{min-width:1120px;width:1120px}#appShell.desktop-view header>div,#appShell.desktop-view main{min-width:1120px;max-width:1280px}#appShell.desktop-view #nav{flex-wrap:nowrap;overflow-x:auto}body:has(#appShell.desktop-view){overflow-x:auto}#viewModeToggle{white-space:nowrap}
-#appShell main{padding-top:26px}.tab>.panel,.tab>div>.panel{border-radius:22px}
+/* Finelda Soft Dark Pastel refresh — visual-only theme overrides */
+:root{
+ --rose:#c99bb2;--rose-deep:#e0b8ca;--rose-soft:#5a4b5c;--rose-line:#6d6070;
+ --ivory:#494451;--sage:#9eae9c;--sage-soft:#4b5a53;--ink:#f0eaf0;--muted:#c1b6c5;
+ color-scheme:dark;
+}
+html{background:#393541}
+body{background:linear-gradient(135deg,#393541 0%,#423c49 52%,#48414c 100%);color:#f0eaf0}
+#appShell, #authGate{color:#f0eaf0}
+.panel{background:rgba(79,71,86,.94);border:1px solid #665b6c;box-shadow:0 9px 26px rgba(15,12,20,.18)}
+header.bg-white{background:rgba(51,47,60,.96)!important;border-color:#625768!important;backdrop-filter:blur(14px)}
+.navbtn{color:#e2c8d5;background:#494250;border:1px solid #625768}
+.navbtn:hover{background:#5b4e60}
+.navbtn.active{background:linear-gradient(135deg,#9d7894,#806b8e);color:#fff;box-shadow:0 5px 14px rgba(20,15,26,.22)}
+.field{background:#3f3a47;color:#f3edf3;border:1px solid #716578}
+.field::placeholder{color:#a99eae;opacity:1}
+.field:focus{border-color:#c99bb2;box-shadow:0 0 0 3px rgba(201,155,178,.18)}
+.field option{background:#494351;color:#f3edf3}
+.btn.primary{background:linear-gradient(135deg,#a9829d,#887394);color:#fff;box-shadow:0 5px 14px rgba(15,12,20,.2)}
+.btn.secondary{background:#5a4d60;color:#f0dce7;border:1px solid #76677b}
+.muted{color:#c1b6c5}
+th,td{border-bottom:1px solid #625768;color:#eee7ef}
+th{color:#e0c5d5;background:#514858}
+tbody tr:nth-child(even){background:rgba(255,255,255,.025)}
+tbody tr:hover{background:rgba(201,155,178,.09)}
+h2,h3{color:#ead8e5}
+.brand-name{color:#e0b8ca}
+.brand-tag{color:#c1b6c5}
+#authGate .panel{background:rgba(79,71,86,.97);border:1px solid #76677b;box-shadow:0 18px 48px rgba(15,12,20,.28)}
+#authGate h1{color:#e0b8ca}
+dialog{border:1px solid #76677b;color:#f0eaf0;background:#494451;box-shadow:0 18px 48px rgba(15,12,20,.32)}
+dialog::backdrop{background:rgba(15,12,20,.62);backdrop-filter:blur(4px)}
+.action-btn{border:1px solid #76677b;background:#5a4d60;color:#f0dce7}
+.action-btn.delete{background:#654b59;color:#f3d5df;border-color:#896779}
+.border-pink-100{border-color:#625768!important}
+.border-slate-200{border-color:#625768!important}
+.bg-slate-100{background:#665e6d!important}
+hr{border-color:#6b6071}
+#chart .bg-slate-100{background:#665e6d!important}
+#chart b{color:#f0eaf0}
+::selection{background:#8b718e;color:#fff}
+:focus-visible{outline:2px solid #d7b2c7;outline-offset:2px}
+@media(max-width:640px){.panel{box-shadow:0 6px 18px rgba(15,12,20,.16)}}
+/* Toast notifikasi transaksi */
+#fineldaToast{position:fixed;z-index:120;left:50%;bottom:24px;transform:translate(-50%,18px);opacity:0;pointer-events:none;background:#514858;color:#f7eef5;border:1px solid #9eae9c;border-radius:16px;padding:12px 18px;box-shadow:0 12px 34px rgba(12,10,16,.32);font-size:14px;font-weight:600;display:flex;align-items:center;gap:9px;max-width:calc(100vw - 32px);transition:opacity .22s ease,transform .22s ease}
+#fineldaToast.show{opacity:1;transform:translate(-50%,0)}
+#fineldaToast .toast-check{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#9eae9c;color:#292630;flex:none}
 @media(min-width:640px){#fineldaToast{left:auto;right:24px;transform:translateY(18px)}#fineldaToast.show{transform:translateY(0)}}
+/* Mode Desktop: paksa layout aplikasi lebih lebar di layar HP; data tetap responsif dan tidak disentuh. */
+#appShell.desktop-view{min-width:1120px;width:1120px}
+#appShell.desktop-view header>div,#appShell.desktop-view main{min-width:1120px;max-width:1280px}
+#appShell.desktop-view #nav{flex-wrap:nowrap;overflow-x:auto}
+body:has(#appShell.desktop-view){overflow-x:auto}
+#viewModeToggle{white-space:nowrap}
+
+
+/* Side menu + profile */
+#menuOverlay{position:fixed;inset:0;background:rgba(12,10,16,.58);z-index:80;opacity:0;pointer-events:none;transition:opacity .22s}
+#menuOverlay.open{opacity:1;pointer-events:auto}
+#sideMenu{position:fixed;z-index:90;top:0;bottom:0;left:0;width:min(86vw,340px);background:#494451;border-right:1px solid #76677b;box-shadow:18px 0 50px rgba(10,8,14,.3);transform:translateX(-105%);transition:transform .24s ease;display:flex;flex-direction:column;padding:18px;overflow-y:auto}
+#sideMenu.open{transform:translateX(0)}
+#sideMenu .navbtn{width:100%;text-align:left;border-radius:13px;padding:11px 13px}
+#sideMenu #nav{display:grid;gap:7px;overflow:visible;padding:0}
+.menu-icon-btn{width:44px;height:44px;border-radius:14px;border:1px solid #76677b;background:#514858;color:#f0eaf0;font-size:23px;display:grid;place-items:center}
+.profile-card{border:1px solid #76677b;background:linear-gradient(135deg,#554b5d,#494451);border-radius:18px;padding:13px;display:flex;align-items:center;gap:12px;text-align:left;width:100%;color:#f0eaf0}
+.profile-avatar{width:54px;height:54px;border-radius:50%;flex:none;display:grid;place-items:center;overflow:hidden;background:#806b8e;color:#fff;font-weight:700;font-size:20px;border:2px solid #c99bb2}
+.profile-avatar img{width:100%;height:100%;object-fit:cover}
+.profile-action{border:1px solid #76677b;background:#554b5d;color:#f0eaf0;border-radius:13px;padding:10px 12px;text-align:left;width:100%}
+#profileDialog{width:min(92vw,440px);padding:0;max-height:90vh;overflow:auto}
+#cropViewport{width:220px;height:220px;position:relative;overflow:hidden;border-radius:50%;background:#28232e;border:3px solid #c99bb2;touch-action:none;cursor:grab;user-select:none}
+#cropViewport.dragging{cursor:grabbing}
+#cropImage{position:absolute;max-width:none;max-height:none;pointer-events:none;user-select:none}
+#cropControls input{accent-color:#c99bb2;width:100%}
 @media(min-width:768px){#sideMenu{width:340px}}
-@media(max-width:640px){.brand-name{font-size:1.7rem}.brand-mark svg{width:46px;height:50px}th,td{padding:9px 10px}.panel{border-radius:20px}.navbtn{padding:11px 13px}}
-::selection{background:#efd1df;color:#563b4b}:focus-visible{outline:2px solid #d98fa8;outline-offset:2px}
+
+/* Tema Light Pastel: CSS-only, tanpa library atau aset tambahan. */
+html[data-finelda-theme="light"]{color-scheme:light;background:#fffaf8}
+html[data-finelda-theme="light"] body{background:linear-gradient(135deg,#fffaf8 0%,#fff1f3 55%,#fbf4ee 100%);color:#563944}
+html[data-finelda-theme="light"] #appShell,html[data-finelda-theme="light"] #authGate{color:#563944}
+html[data-finelda-theme="light"] .panel{background:rgba(255,255,255,.9);border:1px solid #f4ccd6;box-shadow:0 8px 26px rgba(169,88,112,.07)}
+html[data-finelda-theme="light"] header.bg-white{background:rgba(255,250,247,.96)!important;border-color:#f4ccd6!important}
+html[data-finelda-theme="light"] .navbtn{color:#a95870;background:#fff5f6;border-color:transparent}
+html[data-finelda-theme="light"] .navbtn:hover{background:#fbe6eb}
+html[data-finelda-theme="light"] .navbtn.active{background:linear-gradient(135deg,#e99aae,#d77f98);color:#fff}
+html[data-finelda-theme="light"] .field{background:#fffdfc;color:#563944;border-color:#f4ccd6}
+html[data-finelda-theme="light"] .field::placeholder{color:#967d84}
+html[data-finelda-theme="light"] .field option{background:#fffdfc;color:#563944}
+html[data-finelda-theme="light"] .btn.primary{background:linear-gradient(135deg,#e99aae,#d77f98);color:#fff}
+html[data-finelda-theme="light"] .btn.secondary{background:#f9e9ec;color:#a95870;border:1px solid #f4ccd6}
+html[data-finelda-theme="light"] .muted{color:#967d84}
+html[data-finelda-theme="light"] th,html[data-finelda-theme="light"] td{border-bottom-color:#f5e5e8;color:#563944}
+html[data-finelda-theme="light"] th{color:#9b7781;background:#fff4f5}
+html[data-finelda-theme="light"] tbody tr:nth-child(even){background:rgba(169,88,112,.025)}
+html[data-finelda-theme="light"] tbody tr:hover{background:rgba(217,133,155,.08)}
+html[data-finelda-theme="light"] h2,html[data-finelda-theme="light"] h3{color:#704654}
+html[data-finelda-theme="light"] .brand-name{color:#a95870}
+html[data-finelda-theme="light"] .brand-tag{color:#967d84}
+html[data-finelda-theme="light"] #sideMenu{background:#fffaf7;border-color:#f4ccd6}
+html[data-finelda-theme="light"] #sideMenu .menu-icon-btn{background:#fff4f6;color:#a95870;border-color:#f4ccd6}
+html[data-finelda-theme="light"] .profile-card{background:linear-gradient(135deg,#fff1f3,#fffaf7);border-color:#f4ccd6;color:#563944}
+html[data-finelda-theme="light"] .profile-action{background:#fff4f6;color:#a95870;border-color:#f4ccd6}
+html[data-finelda-theme="light"] dialog{border-color:#f4ccd6;color:#563944;background:#fffaf7}
+html[data-finelda-theme="light"] dialog::backdrop{background:rgba(74,43,54,.28)}
+html[data-finelda-theme="light"] .action-btn{border-color:#f4ccd6;background:#fff4f6;color:#a95870}
+html[data-finelda-theme="light"] .action-btn.delete{background:#fff0f1;color:#bf5e75}
+html[data-finelda-theme="light"] .border-pink-100,html[data-finelda-theme="light"] .border-slate-200{border-color:#f4ccd6!important}
+html[data-finelda-theme="light"] .bg-slate-100,html[data-finelda-theme="light"] #chart .bg-slate-100{background:#fbe6eb!important}
+html[data-finelda-theme="light"] #chart b{color:#563944}
+html[data-finelda-theme="light"] hr{border-color:#f4ccd6}
+html[data-finelda-theme="light"] ::selection{background:#f4ccd6;color:#563944}
+html[data-finelda-theme="light"] :focus-visible{outline:2px solid #d9859b;outline-offset:2px}
+html[data-finelda-theme="light"] #fineldaToast{background:#fffaf7;color:#563944;border-color:#aab58f;box-shadow:0 12px 34px rgba(169,88,112,.18)}
+html[data-finelda-theme="light"] #fineldaToast .toast-check{background:#aab58f;color:#fff}
+
 </style></head>
 <body>
 <!-- Finelda Soft Feminine Minimalist: pink dusty, ivory, sage -->
 <div id="authGate" class="min-h-screen flex items-center justify-center p-4">
  <div class="panel w-full max-w-md p-6 space-y-4">
-  <div class="text-center"><div class="brand-mark justify-center mb-3"><svg viewBox="0 0 64 72" aria-hidden="true" class="lily-mark"><path d="M32 42V64" stroke="#9eae9c" stroke-width="3" stroke-linecap="round"/><path d="M31 43C20 37 14 27 19 21c5-6 11 1 13 9 1-11 7-19 13-14 6 5 1 17-11 27Z" fill="#f7c9d8" stroke="#b97896" stroke-width="1.8"/><path d="M32 43C20 39 12 34 14 27c2-7 11-4 18 5 4-12 13-16 17-9 4 7-4 16-17 20Z" fill="#fff0f5" stroke="#b97896" stroke-width="1.8"/><path d="M31 42C22 35 24 22 31 19c6-3 9 7 2 23Z" fill="#f3b9ce" stroke="#b97896" stroke-width="1.8"/><path d="M32 58C22 48 12 49 14 56c2 7 11 8 18 4 7 5 16 3 18-3 2-7-9-8-18 1Z" fill="#a9b89d"/><path d="M31 42l-5-8m7 8 7-9m-7 9 1-12" stroke="#c28a4b" stroke-width="1.4" stroke-linecap="round"/></svg><div><div class="brand-name">Finelda</div><div class="brand-tag">Kelola Keuangan, Raih Tenang ♡</div></div></div><p class="text-sm muted">Masuk untuk membuka dan menyinkronkan data Finelda di perangkatmu.</p></div>
+  <div class="text-center"><div class="brand-mark justify-center mb-3"><svg viewBox="0 0 64 72" aria-hidden="true"><path d="M32 43V20" stroke="#9eae9c" stroke-width="3" stroke-linecap="round"/><path d="M32 34C17 33 17 18 23 14c6-4 9 5 9 12 1-7 5-16 11-12 6 5 3 18-11 20Z" fill="#c99bb2" stroke="#a9829d" stroke-width="2"/><path d="M31 43C18 31 9 40 17 47c5 4 11 1 15-2 5 4 12 7 16 1 4-7-6-15-17-3Z" fill="#9eae9c"/><path d="M24 50q8 7 16 0" fill="none" stroke="#9eae9c" stroke-width="2" stroke-linecap="round"/></svg><div><div class="brand-name">Finelda</div><div class="brand-tag">Kelola Keuangan, Raih Tenang ♡</div></div></div><p class="text-sm muted">Masuk untuk membuka dan menyinkronkan data Finelda di perangkatmu.</p></div>
   <div class="flex gap-2"><button id="showLogin" class="btn primary flex-1" type="button">Masuk</button><button id="showRegister" class="btn secondary flex-1" type="button">Buat akun</button></div>
   <form id="loginForm" class="space-y-3"><label class="block text-sm">Email<input id="loginEmail" type="email" required autocomplete="email" class="field mt-1"></label><label class="block text-sm">Password<input id="loginPassword" type="password" required autocomplete="current-password" class="field mt-1"></label><button class="btn primary w-full" type="submit">Masuk ke Finelda</button></form>
   <form id="registerForm" class="space-y-3 hidden"><label class="block text-sm">Email<input id="registerEmail" type="email" required autocomplete="email" class="field mt-1"></label><label class="block text-sm">Password<input id="registerPassword" type="password" required minlength="6" autocomplete="new-password" class="field mt-1"></label><p class="text-xs muted">Gunakan password minimal 6 karakter. Simpan password dengan aman.</p><button class="btn primary w-full" type="submit">Buat akun Finelda</button></form>
@@ -86,7 +153,7 @@ dialog{border:1px solid #efd5e1;border-radius:22px;color:#563b4b;background:#fff
 <header class="bg-white border-b border-slate-200">
  <div class="max-w-7xl mx-auto px-4 py-4 flex items-center gap-3">
   <button id="menuOpen" class="menu-icon-btn" type="button" aria-label="Buka menu" aria-expanded="false">☰</button>
-  <div class="brand-mark flex-1"><svg viewBox="0 0 64 72" aria-hidden="true" class="lily-mark"><path d="M32 42V64" stroke="#9eae9c" stroke-width="3" stroke-linecap="round"/><path d="M31 43C20 37 14 27 19 21c5-6 11 1 13 9 1-11 7-19 13-14 6 5 1 17-11 27Z" fill="#f7c9d8" stroke="#b97896" stroke-width="1.8"/><path d="M32 43C20 39 12 34 14 27c2-7 11-4 18 5 4-12 13-16 17-9 4 7-4 16-17 20Z" fill="#fff0f5" stroke="#b97896" stroke-width="1.8"/><path d="M31 42C22 35 24 22 31 19c6-3 9 7 2 23Z" fill="#f3b9ce" stroke="#b97896" stroke-width="1.8"/><path d="M32 58C22 48 12 49 14 56c2 7 11 8 18 4 7 5 16 3 18-3 2-7-9-8-18 1Z" fill="#a9b89d"/><path d="M31 42l-5-8m7 8 7-9m-7 9 1-12" stroke="#c28a4b" stroke-width="1.4" stroke-linecap="round"/></svg><div><div class="brand-name">Finelda</div><div class="brand-tag">Kelola Keuangan, Raih Tenang ♡</div></div></div>
+  <div class="brand-mark flex-1"><svg viewBox="0 0 64 72" aria-hidden="true"><path d="M32 43V20" stroke="#9eae9c" stroke-width="3" stroke-linecap="round"/><path d="M32 34C17 33 17 18 23 14c6-4 9 5 9 12 1-7 5-16 11-12 6 5 3 18-11 20Z" fill="#c99bb2" stroke="#a9829d" stroke-width="2"/><path d="M31 43C18 31 9 40 17 47c5 4 11 1 15-2 5 4 12 7 16 1 4-7-6-15-17-3Z" fill="#9eae9c"/></svg><div><div class="brand-name">Finelda</div><div class="brand-tag">Kelola Keuangan, Raih Tenang ♡</div></div></div>
   <button id="viewModeToggle" class="btn secondary text-xs" type="button" aria-pressed="false">Mode Desktop</button>
   <input id="importFile" type="file" accept=".xlsx,.xls" class="hidden" onchange="importExcel(event)">
  </div>
@@ -98,12 +165,15 @@ dialog{border:1px solid #efd5e1;border-radius:22px;color:#563b4b;background:#fff
   <span id="profileAvatar" class="profile-avatar">F</span><span class="min-w-0 flex-1"><strong id="profileName" class="block truncate">Profil saya</strong><small id="profileEmail" class="block muted truncate">email</small><small class="block mt-1" style="color:#d8b7cb">Edit profil ›</small></span>
  </button>
  <nav class="flex flex-col gap-2 pb-4" id="nav">
-  <button class="navbtn active" data-tab="dashboard"><span class="nav-ico" aria-hidden="true">⌂</span><span>Dashboard</span></button><button class="navbtn" data-tab="cash"><span class="nav-ico" aria-hidden="true">💵</span><span>Transaksi Kas</span></button><button class="navbtn" data-tab="bank"><span class="nav-ico" aria-hidden="true">🏦</span><span>Transaksi Bank</span></button><button class="navbtn" data-tab="income"><span class="nav-ico" aria-hidden="true">↕</span><span>Pendapatan &amp; Pengeluaran</span></button><button class="navbtn" data-tab="budgets"><span class="nav-ico" aria-hidden="true">🐷</span><span>Anggaran Bulanan</span></button><button class="navbtn" data-tab="analytics"><span class="nav-ico" aria-hidden="true">📊</span><span>Analisis Grafik</span></button><button class="navbtn" data-tab="monthlyReport"><span class="nav-ico" aria-hidden="true">🗓</span><span>Rekap Bulanan</span></button><button class="navbtn" data-tab="balance"><span class="nav-ico" aria-hidden="true">⚖</span><span>Posisi Keuangan &amp; NS</span></button><button class="navbtn" data-tab="wallets"><span class="nav-ico" aria-hidden="true">🗂</span><span>Kelola Kategori &amp; Akun</span></button>
+  <button class="navbtn active" data-tab="dashboard">Dashboard</button><button class="navbtn" data-tab="cash">Transaksi Kas</button><button class="navbtn" data-tab="bank">Transaksi Bank</button><button class="navbtn" data-tab="income">Pendapatan & Pengeluaran</button><button class="navbtn" data-tab="budgets">Anggaran Bulanan</button><button class="navbtn" data-tab="analytics">Analisis Grafik</button><button class="navbtn" data-tab="monthlyReport">Rekap Bulanan</button><button class="navbtn" data-tab="balance">Posisi Keuangan & NS</button><button class="navbtn" data-tab="wallets">Kelola Kategori & Akun</button>
  </nav>
  <div class="mt-auto border-t pt-4 space-y-2" style="border-color:#76677b">
-  <div class="profile-action block text-sm" aria-label="Tema tampilan">🌸 Tema tampilan
-   <div class="mt-2 font-semibold">Cute Floral Lily</div>
-  </div>
+  <label class="profile-action block text-sm" for="fineldaThemeSelect">🎨 Tema tampilan
+   <select id="fineldaThemeSelect" class="field mt-2" aria-label="Pilih tema Finelda">
+    <option value="dark">Soft Dark Pastel</option>
+    <option value="light">Light Pastel</option>
+   </select>
+  </label>
   <button class="profile-action" type="button" onclick="document.getElementById('importFile').click();closeSideMenu()">⇧ Import Excel</button>
   <button class="profile-action" type="button" onclick="exportExcel();closeSideMenu()">⇩ Export Excel</button>
   <button class="profile-action" type="button" onclick="closeSideMenu();logoutFinelda()">↪ Keluar</button>
@@ -244,9 +314,11 @@ document.addEventListener('focusin',e=>{const el=e.target;if(el.matches('[data-r
 document.addEventListener('input',e=>{const el=e.target;if(!el.matches('[data-rupiah]'))return;const old=el.value,pos=el.selectionStart??old.length,digitsBefore=old.slice(0,pos).replace(/\D/g,'').length,digits=old.replace(/\D/g,'');const formatted=digits?formatRupiah(digits):'';el.value=formatted;let next=0,count=0;while(next<formatted.length&&count<digitsBefore){if(/\d/.test(formatted[next]))count++;next++}el.setSelectionRange(next,next)});
 document.addEventListener('focusout',e=>{const el=e.target;if(el.matches('[data-rupiah]')&&!el.value.trim())el.value='0'});
 const today=()=>new Date().toISOString().slice(0,10);
-// Tema tunggal Cute Floral Lily. Preferensi tema lama diabaikan agar tidak terjadi pergantian tampilan.
-function applyFineldaTheme(){document.documentElement.setAttribute('data-finelda-theme','lily');try{localStorage.setItem('fineldaTheme','lily')}catch(e){}}
+// Tema tampilan ringan disimpan lokal per perangkat; tidak mengubah atau mengirim data keuangan.
+function applyFineldaTheme(){const saved=localStorage.getItem('fineldaTheme')||'dark';const theme=saved==='light'?'light':'dark';document.documentElement.setAttribute('data-finelda-theme',theme);const picker=document.getElementById('fineldaThemeSelect');if(picker)picker.value=theme}
 applyFineldaTheme();
+const themePicker=document.getElementById('fineldaThemeSelect');
+if(themePicker)themePicker.addEventListener('change',()=>{localStorage.setItem('fineldaTheme',themePicker.value==='light'?'light':'dark');applyFineldaTheme()});
 // Preferensi tampilan hanya disimpan di perangkat ini, terpisah dari data keuangan Firebase.
 function applyFineldaViewMode(){const desktop=localStorage.getItem('fineldaViewMode')==='desktop';const shell=document.getElementById('appShell');if(shell)shell.classList.toggle('desktop-view',desktop);const btn=document.getElementById('viewModeToggle');if(btn){btn.textContent=desktop?'Mode Mobile':'Mode Desktop';btn.setAttribute('aria-pressed',String(desktop));btn.title=desktop?'Kembali ke tampilan HP':'Gunakan tampilan lebar seperti komputer'}}
 applyFineldaViewMode();
